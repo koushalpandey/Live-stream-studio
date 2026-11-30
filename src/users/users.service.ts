@@ -9,4 +9,9 @@ export class UsersService {
 
         ];
     }
+    createUser() {
+        return {
+            message: "done"
+        }
+    }
 }
