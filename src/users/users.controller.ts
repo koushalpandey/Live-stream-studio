@@ -10,7 +10,7 @@ export class UsersController {
         return this.usersService.getUsers()
 
     }
-    @Post()
+    @Post('create')
     createUser() {
         return this.usersService.createUser()
     }
