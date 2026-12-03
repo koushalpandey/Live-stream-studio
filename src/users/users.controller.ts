@@ -1,5 +1,6 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import { Controller, Get, Post, Body } from '@nestjs/common';
 import { UsersService } from './users.service.js';
+import { GoogleTokenDto } from './dto/create.user.dto.js';
 
 @Controller('users')
 export class UsersController {
@@ -11,8 +12,8 @@ export class UsersController {
 
     }
     @Post('create')
-    createUser() {
-        return this.usersService.createUser()
+    createUser(@Body() token: GoogleTokenDto) {
+        return this.usersService.createUserService(token)
     }
 
 }
