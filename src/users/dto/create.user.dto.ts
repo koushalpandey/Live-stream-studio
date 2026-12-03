@@ -7,3 +7,10 @@ const googleTokenSchema = z.object({
 
 })
 export class GoogleTokenDto extends createZodDto(googleTokenSchema) { }
+
+
+const CreateUserSchema = z.object({
+    name: z.string(),
+
+
+})

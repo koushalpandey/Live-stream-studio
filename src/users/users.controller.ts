@@ -11,7 +11,7 @@ export class UsersController {
         return this.usersService.getUsers()
 
     }
-    @Post('create')
+    @Post('login')
     createUser(@Body() token: GoogleTokenDto) {
         return this.usersService.createUserService(token)
     }
