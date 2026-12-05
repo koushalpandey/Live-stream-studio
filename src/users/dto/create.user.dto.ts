@@ -1,16 +1,24 @@
-import { z } from 'zod'
-import { createZodDto } from "nestjs-zod";
+import {
+    IsString,
+    IsNotEmpty,
+    IsOptional,
+    IsIn,
+} from 'class-validator';
 
+export class GoogleTokenDto {
+    @IsString()
+    @IsNotEmpty()
+    googleToken!: string;
 
-const googleTokenSchema = z.object({
-    token: z.string()
+    @IsOptional()
+    @IsString()
+    deviceId?: string;
 
-})
-export class GoogleTokenDto extends createZodDto(googleTokenSchema) { }
+    @IsOptional()
+    @IsString()
+    deviceName?: string;
 
-
-const CreateUserSchema = z.object({
-    name: z.string(),
-
-
-})
+    @IsOptional()
+    @IsIn(['android', 'ios'])
+    deviceType?: string;
+}
