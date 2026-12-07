@@ -18,6 +18,10 @@ export class UsersController {
         private readonly usersService: UsersService,
     ) { }
 
+    @Get('dummy')
+    get() {
+        return 'this is streamly server';
+    }
     @Get()
     getUser() {
         return this.usersService.getUsers();
