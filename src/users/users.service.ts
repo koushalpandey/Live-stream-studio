@@ -28,10 +28,10 @@ export class UsersService {
     }
 
     async createUserService(token: GoogleTokenDto) {
-        console.log("token", token);
+
 
         const profile = await verifyOAuthToken(token);
-        console.log("profile", profile);
+
 
         const user = await this.findOrCreateGoogleUser({
             sub: profile.googleId!,
