@@ -1,5 +1,5 @@
 import client from '../config/OAuth.config.js';
-import { GoogleTokenDto } from '../users/dto/create.user.dto.js';
+import { GoogleTokenDto } from '../modules/users/dto/create.user.dto.js';
 import { UnauthorizedException } from '@nestjs/common';
 
 export const verifyOAuthToken = async (token: GoogleTokenDto) => {

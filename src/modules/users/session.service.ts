@@ -4,7 +4,7 @@ import {
 } from '@nestjs/common';
 
 import { createHash } from 'crypto';
-import { prisma } from '../config/prisma.client.config.js';
+import { prisma } from '../../config/prisma.client.config.js';
 import { TokenService } from './token.service.js';
 
 @Injectable()

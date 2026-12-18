@@ -5,7 +5,7 @@ import {
 
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { prisma } from '../config/prisma.client.config.js';
+import { prisma } from '../../config/prisma.client.config.js';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {

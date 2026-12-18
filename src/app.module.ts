@@ -1,7 +1,8 @@
 import { Module } from '@nestjs/common';
-import { UsersModule } from './users/users.module.js';
+import { UsersModule } from './modules/users/users.module.js';
 import { AppController } from './app.controller.js'
 import { ConfigModule } from '@nestjs/config';
+import { PrismaModule } from './prisma/prisma.module.js';
 
 
 
@@ -11,6 +12,7 @@ import { ConfigModule } from '@nestjs/config';
     envFilePath: '.env',
   }),
     UsersModule,
+    PrismaModule,
 
   ],
   controllers: [AppController],

@@ -5,8 +5,8 @@ import {
 } from '@nestjs/common';
 
 import { GoogleTokenDto } from './dto/create.user.dto.js';
-import { verifyOAuthToken } from '../utils/google.verify.js';
-import { prisma } from '../config/prisma.client.config.js';
+import { verifyOAuthToken } from '../../utils/google.verify.js';
+import { prisma } from '../../config/prisma.client.config.js';
 import { SessionService } from './session.service.js';
 
 @Injectable()
