@@ -33,7 +33,7 @@ export class YoutubeController {
     @Post('connect')
     @UseGuards(JwtAuthGuard)
     async connect(@Req() req: Request) {
-        const userId = (req as any).user.id
+        const userId = (req as any).user.userId
 
         const result =
             await this.youtubService.createConnectionUrl(userId)
