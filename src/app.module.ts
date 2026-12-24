@@ -3,6 +3,7 @@ import { UsersModule } from './modules/users/users.module.js';
 import { AppController } from './app.controller.js'
 import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { youtubeModule } from './modules/youtube/youtube.module.js';
 
 
 
@@ -13,6 +14,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
   }),
     UsersModule,
     PrismaModule,
+    youtubeModule
 
   ],
   controllers: [AppController],

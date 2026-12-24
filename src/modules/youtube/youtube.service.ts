@@ -6,7 +6,7 @@ import { google } from 'googleapis';
 import * as crypto from 'crypto';
 
 @Injectable()
-export class YotubeService {
+export class YoutubeService {
     private readonly clientId: string;
     private readonly clientSecret: string;
     private readonly redirectUri: string;
