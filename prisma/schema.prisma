@@ -1,7 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
   provider = "prisma-client"
@@ -12,6 +8,18 @@ datasource db {
   provider = "postgresql"
 }
 
+enum SocialPlatform {
+  YOUTUBE
+  KICK
+  INSTAGRAM
+}
+
+enum ConnectionStatus {
+  CONNECTED
+  DISCONNECTED
+  EXPIRED
+  ERROR
+}
 
 model User {
   id            String        @id @default(uuid())
@@ -27,32 +35,83 @@ model User {
   updatedAt     DateTime      @updatedAt
 
   session       UserSession?
+
+  socialConnections SocialConnection[]
+  oauthStates       OAuthState[]
 }
 
 model UserSession {
-  id           String         @id @default(uuid())
-  userId       String         @unique
-  deviceId     String?
-  deviceName   String?
-  deviceType   String?
-  expiresAt    DateTime
-  lastSeenAt   DateTime       @default(now())
-  createdAt    DateTime       @default(now())
+  id            String         @id @default(uuid())
+  userId        String         @unique
+  deviceId      String?
+  deviceName    String?
+  deviceType    String?
+  expiresAt     DateTime
+  lastSeenAt    DateTime       @default(now())
+  createdAt     DateTime       @default(now())
 
-  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   refreshTokens RefreshToken[]
+
+  @@index([userId])
 }
 
 model RefreshToken {
-  id          String      @id @default(uuid())
-  tokenHash   String      @unique
-  sessionId   String
-  expiresAt   DateTime
-  usedAt      DateTime?
-  revokedAt   DateTime?
-  createdAt   DateTime    @default(now())
+  id        String      @id @default(uuid())
+  tokenHash String      @unique
+  sessionId String
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  createdAt DateTime    @default(now())
 
-  session     UserSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  session   UserSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 
   @@index([sessionId])
+}
+
+model SocialConnection {
+  id                    String           @id @default(uuid())
+  userId                String
+  platform              SocialPlatform
+
+  platformUserId        String
+  username              String?
+  displayName           String?
+  avatarUrl             String?
+  profileUrl            String?
+
+  encryptedAccessToken  String?
+  encryptedRefreshToken String?
+  tokenExpiresAt        DateTime?
+
+  scopes                String[]         @default([])
+
+  status                ConnectionStatus @default(CONNECTED)
+  connectedAt           DateTime         @default(now())
+  disconnectedAt        DateTime?
+  lastSyncedAt          DateTime?
+
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+
+  user                  User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, platform])
+  @@index([platform, platformUserId])
+  @@index([userId, status])
+}
+
+model OAuthState {
+  id        String         @id @default(uuid())
+  userId    String
+  platform  SocialPlatform
+  state     String         @unique
+  expiresAt DateTime
+  createdAt DateTime       @default(now())
+
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, platform])
+  @@index([expiresAt])
 }
