@@ -208,6 +208,7 @@ export class SessionService {
                 userId,
             },
         });
+        console.log("Logged out successfully");
 
         return { message: 'Logged out successfully' };
     }
